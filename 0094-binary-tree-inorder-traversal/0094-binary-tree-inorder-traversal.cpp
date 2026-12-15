@@ -10,7 +10,6 @@
  * };
  */
 class Solution {
-public:
 
     vector<int> ans;
 
@@ -22,13 +21,11 @@ public:
         ans.push_back(root->val);
         inorder(root->right);
     }
-
+public:
     vector<int> inorderTraversal(TreeNode* root) {
-        ans.clear();
         inorder(root);
         return ans;
     }
-
 };
 
 // Synced seamlessly with LeetHub Pro
