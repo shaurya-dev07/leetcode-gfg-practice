@@ -11,21 +11,15 @@
  */
 class Solution {
 public:
-    void visit(TreeNode* root, int level,int &answer){
-        if(root==NULL){
-            return;
-        }
-        if(level>answer){
-            answer = level;
-        }
-        visit(root->left,level+1,answer);
-        visit(root->right,level+1,answer);
-    }
+    
     int maxDepth(TreeNode* root) {
-        int level = 1;
-        int answer = 0;
-        visit(root,level,answer);
-        return answer;
+       if(root==NULL){
+        return 0;
+       }
+       int right = maxDepth(root->right);
+       int left = maxDepth(root->left);
+
+       return 1+max(left,right);
     }
 };
 
