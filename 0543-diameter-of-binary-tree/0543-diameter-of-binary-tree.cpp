@@ -12,24 +12,25 @@
 class Solution {
 public:
 
-    int length(TreeNode* root){
+    int height(TreeNode* root, int &diameter){
         if(root==nullptr){
             return 0;
         }
-        return 1+max(length(root->left),length(root->right));
+        int left = height(root->left,diameter);
+        int right = height(root->right,diameter);
+
+        diameter = max(diameter,left+right);
+
+        return 1+max(left,right);
     }
+
     int diameterOfBinaryTree(TreeNode* root) {
         if(root==nullptr){
             return 0;
         }
-        int left = length(root->left);
-        int right = length(root->right);
-
-        int ans  =  left+right;
-
-        int leftdiameter = diameterOfBinaryTree(root->left);
-        int rightdiameter = diameterOfBinaryTree(root->right);
-        return max(ans,max(leftdiameter,rightdiameter));
+        int diameter = 0;
+        height(root,diameter);
+        return diameter;
     }
 };
 
